@@ -1,0 +1,541 @@
+.pageShell {
+  width: min(1120px, calc(100% - 40px));
+  margin-inline: auto;
+  padding-block: clamp(44px, 7vw, 72px) 88px;
+}
+
+.pageHeading {
+  max-width: 760px;
+  margin: 0 auto 34px;
+  text-align: center;
+}
+
+.pageHeading h1 {
+  margin: 10px 0 12px;
+  color: var(--brand);
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(40px, 6vw, 58px);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.pageHeading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(13px, 2vw, 16px);
+  line-height: 1.7;
+}
+
+.authContent {
+  width: 100%;
+}
+
+.authPanel {
+  width: min(100%, 520px);
+  margin: 0 auto;
+  padding: clamp(22px, 5vw, 38px);
+  border: 1px solid #ded8cc;
+  background: #fffefa;
+  box-shadow: 0 16px 42px rgba(32, 59, 51, 0.09);
+}
+
+.panelHeading {
+  margin-bottom: 22px;
+  text-align: center;
+}
+
+.panelHeading h2 {
+  margin: 8px 0;
+  color: var(--brand);
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+.panelHeading p,
+.googleNote {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.googleButton,
+.submitButton {
+  width: 100%;
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 16px;
+  border: 1px solid var(--brand);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    color 180ms ease,
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+.googleButton {
+  border-color: #d5cec1;
+  background: #fffefa;
+  color: var(--brand);
+  box-shadow: 0 2px 6px rgba(32, 59, 51, 0.04);
+}
+
+.googleButton:hover {
+  transform: translateY(-1px);
+  border-color: #a9b5ad;
+  background: #f7f5ef;
+  box-shadow: 0 7px 16px rgba(32, 59, 51, 0.1);
+}
+
+.googleMark {
+  color: #4285f4;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.googleNote {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 10px;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.divider::before,
+.divider::after {
+  height: 1px;
+  flex: 1;
+  background: #e8e2d8;
+  content: "";
+}
+
+.form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 15px;
+}
+
+.field {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 7px;
+  color: #28332e;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 13px;
+  border: 1px solid #d5cec1;
+  border-radius: 9px;
+  background: #fbfaf6;
+  color: #1d211e;
+  font: inherit;
+  font-size: 13px;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.passwordInput {
+  position: relative;
+  min-width: 0;
+}
+
+.passwordInput .input {
+  padding-right: 48px;
+}
+
+.passwordToggle {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: #555b57;
+  cursor: pointer;
+}
+
+.passwordToggle:hover {
+  color: var(--brand);
+}
+
+.passwordToggle:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.input:focus {
+  border-color: var(--brand);
+  outline: none;
+  background: #fffefa;
+  box-shadow: 0 0 0 3px rgba(32, 59, 51, 0.14);
+}
+
+.submitButton {
+  margin-top: 4px;
+  border-color: var(--brand);
+  background: var(--brand);
+  color: white;
+  box-shadow: 0 4px 10px rgba(32, 59, 51, 0.12);
+}
+
+.submitButton:hover {
+  transform: translateY(-1px);
+  background: #2d5147;
+  box-shadow: 0 7px 16px rgba(32, 59, 51, 0.18);
+}
+
+.googleButton:active,
+.submitButton:active {
+  transform: translateY(0);
+}
+
+.googleButton:disabled,
+.submitButton:disabled {
+  cursor: wait;
+  opacity: 0.68;
+}
+
+.modeToggle {
+  margin: 20px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+.modeToggle button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--brand);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.status,
+.error,
+.sessionMessage {
+  margin: 14px 0 0;
+  padding: 12px;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.status,
+.sessionMessage {
+  border: 1px solid #9aab9e;
+  background: #edf2eb;
+  color: #203b33;
+}
+
+.error {
+  border: 1px solid #c68d75;
+  background: #f9eee9;
+  color: #7a3422;
+}
+
+.dashboardGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.profileSummary {
+  grid-column: 1 / -1;
+  padding: 24px;
+  border: 1px solid #ded8cc;
+  background: #edf2eb;
+}
+
+.profileSummary h2 {
+  margin: 4px 0;
+  color: var(--brand);
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: 32px;
+}
+
+.profileSummary p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.dashboardCard {
+  min-width: 0;
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  border: 1px solid #ded8cc;
+  background: #fffefa;
+}
+
+.passwordSetupCard {
+  grid-column: 1 / -1;
+}
+
+.dashboardCard h2 {
+  margin: 0 0 8px;
+  color: var(--brand);
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: 28px;
+}
+
+.dashboardCard p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.bookingDashboard {
+  min-width: 0;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.bookingDashboard > .error,
+.bookingDashboard > .status,
+.bookingDashboard > .sessionMessage {
+  grid-column: 1 / -1;
+}
+
+.customerBookingList {
+  display: grid;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.customerBookingCard {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #e4ded2;
+  background: #fbfaf6;
+}
+
+.customerBookingHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.customerBookingHeader > div {
+  min-width: 0;
+}
+
+.customerBookingHeader h3 {
+  margin: 0 0 4px;
+  color: #28332e;
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.customerBookingHeader p {
+  font-size: 11px;
+}
+
+.customerBookingStatus {
+  flex: 0 0 auto;
+  padding: 5px 8px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-transform: capitalize;
+}
+
+.pendingBadge {
+  border-color: #e7d4a9;
+  background: #fbf4e4;
+  color: #765d24;
+}
+
+.confirmedBadge {
+  border-color: #b8cdbb;
+  background: #edf4ed;
+  color: #315a3a;
+}
+
+.cancelledBadge {
+  border-color: #dfc0b5;
+  background: #f8eeeb;
+  color: #844632;
+}
+
+.customerBookingDetails {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.customerBookingDetails div {
+  min-width: 0;
+}
+
+.customerBookingDetails dt {
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.customerBookingDetails dd {
+  margin: 0;
+  color: #28332e;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.cancelBookingButton {
+  min-height: 38px;
+  align-self: flex-start;
+  padding: 0 13px;
+  border: 1px solid #a95f49;
+  border-radius: 8px;
+  background: #fffefa;
+  color: #844632;
+  cursor: pointer;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 800;
+  transition:
+    background 160ms ease,
+    color 160ms ease,
+    opacity 160ms ease;
+}
+
+.cancelBookingButton:hover:not(:disabled) {
+  background: #844632;
+  color: #fffefa;
+}
+
+.cancelBookingButton:focus-visible {
+  outline: 3px solid rgba(32, 59, 51, 0.2);
+  outline-offset: 2px;
+}
+
+.cancelBookingButton:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.payBookingButton {
+  min-height: 38px;
+  align-self: flex-start;
+  padding: 0 13px;
+  border: 1px solid var(--brand);
+  border-radius: 8px;
+  background: var(--brand);
+  color: #fffefa;
+  cursor: pointer;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition:
+    background 160ms ease,
+    color 160ms ease,
+    opacity 160ms ease;
+}
+
+.payBookingButton:hover:not(:disabled) {
+  background: #2d5147;
+  border-color: #2d5147;
+}
+
+.payBookingButton:focus-visible {
+  outline: 3px solid rgba(32, 59, 51, 0.2);
+  outline-offset: 2px;
+}
+
+.payBookingButton:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.verificationNotice {
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid #e8e2d8;
+  background: #fbfaf6;
+  border-radius: 4px;
+}
+
+.verificationNotice p {
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.resendVerificationButton {
+  margin-top: 8px;
+}
+
+@media (max-width: 800px) {
+  .dashboardGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .pageShell {
+    width: min(100% - 32px, 520px);
+    padding-block: 40px 64px;
+  }
+
+  .pageHeading {
+    margin-bottom: 26px;
+  }
+
+  .authPanel {
+    padding: 22px 18px;
+  }
+
+  .dashboardGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bookingDashboard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

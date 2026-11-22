@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="120" y1="70" x2="1050" y2="850" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E9E3D8"/>
+      <stop offset="1" stop-color="#C9D2C7"/>
+    </linearGradient>
+    <linearGradient id="arch" x1="430" y1="210" x2="770" y2="740" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8F4EA"/>
+      <stop offset="1" stop-color="#D5C7AD"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h1200v900H0z"/>
+  <circle cx="935" cy="190" r="210" fill="#C5AE83" fill-opacity=".26"/>
+  <path d="M270 900V390c0-183 148-331 330-331s330 148 330 331v510H270Z" fill="url(#arch)"/>
+  <path d="M350 900V410c0-138 112-250 250-250s250 112 250 250v490H350Z" fill="#D9DED4"/>
+  <path d="M430 900V440c0-94 76-170 170-170s170 76 170 170v460H430Z" fill="#B8C6B9"/>
+  <path d="M0 760c170-94 313-104 438-29 128 77 267 78 418 3 124-61 243-63 344-7v173H0V760Z" fill="#203B33" fill-opacity=".78"/>
+  <path d="M110 100c26 21 41 49 44 82m-98-28c32 1 60 14 79 38m822 37c21-26 49-41 82-44m-27 98c1-32 14-60 38-79" stroke="#B89A67" stroke-width="3" stroke-linecap="round" stroke-opacity=".72"/>
+</svg>
