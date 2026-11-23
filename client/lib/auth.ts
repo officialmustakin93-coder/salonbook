@@ -64,16 +64,6 @@ if (emailProvider !== "resend" && emailProvider !== "gmail") {
   );
 }
 
-const globalForMongo = globalThis as typeof globalThis & {
-  salonBookAuthMongoClient?: MongoClient;
-};
-const mongoClient =
-  globalForMongo.salonBookAuthMongoClient ?? new MongoClient(mongoUri);
-
-if (process.env.NODE_ENV !== "production") {
-  globalForMongo.salonBookAuthMongoClient = mongoClient;
-}
-
 const roleAccessControl = createAccessControl({
   user: ["set-role"],
 } as const);
@@ -82,27 +72,60 @@ const roles = {
   customer: roleAccessControl.newRole({ user: [] }),
 };
 
-export const auth = betterAuth({
-  database: mongodbAdapter(mongoClient.db()),
-  secret,
-  baseURL,
-  emailAndPassword: {
-    enabled: true,
-  },
-  emailVerification: {
-    sendOnSignUp: true,
-    sendVerificationEmail: async ({ user, url }) => {
-      if (!emailFrom) {
-        throw new Error("EMAIL_FROM must be configured for email verification.");
-      }
+export async function createAuth() {
+  const mongoClient = new MongoClient(mongoUri!);
+  await mongoClient.connect();
 
-      if (emailProvider === "gmail") {
-        if (!smtpTransporter) {
-          throw new Error("SMTP transporter is not initialized.");
+  const auth = betterAuth({
+    database: mongodbAdapter(mongoClient.db()),
+    secret,
+    baseURL,
+    emailAndPassword: {
+      enabled: true,
+    },
+    emailVerification: {
+      sendOnSignUp: true,
+      sendVerificationEmail: async ({ user, url }) => {
+        if (!emailFrom) {
+          throw new Error("EMAIL_FROM must be configured for email verification.");
         }
-        await smtpTransporter.sendMail({
+
+        if (emailProvider === "gmail") {
+          if (!smtpTransporter) {
+            throw new Error("SMTP transporter is not initialized.");
+          }
+          await smtpTransporter.sendMail({
+            from: emailFrom,
+            to: user.email,
+            subject: "Verify your SalonBook email address",
+            html: `
+              <!DOCTYPE html>
+              <html>
+                <body style="font-family: system-ui, sans-serif; line-height: 1.6; color: #1d211e;">
+                  <h2 style="color: #203b33;">Verify your email address</h2>
+                  <p>Thank you for creating a SalonBook account. Please verify your email address to access your bookings and appointment management.</p>
+                  <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="max-width: 600px; margin: 24px 0;">
+                    <tr>
+                      <td align="center">
+                        <a href="${url}" style="display: inline-block; padding: 12px 24px; background: #203b33; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 600;">Verify Email Address</a>
+                      </td>
+                    </tr>
+                  </table>
+                  <p style="font-size: 12px; color: #5b625e;">If you didn't create this account, you can safely ignore this email.</p>
+                </body>
+              </html>
+            `,
+          });
+          return;
+        }
+
+        if (!resend) {
+          throw new Error("Resend client is not initialized.");
+        }
+
+        const result = await resend.emails.send({
           from: emailFrom,
-          to: user.email,
+          to: [user.email],
           subject: "Verify your SalonBook email address",
           html: `
             <!DOCTYPE html>
@@ -122,82 +145,56 @@ export const auth = betterAuth({
             </html>
           `,
         });
-        return;
-      }
-
-      if (!resend) {
-        throw new Error("Resend client is not initialized.");
-      }
-
-      const result = await resend.emails.send({
-        from: emailFrom,
-        to: [user.email],
-        subject: "Verify your SalonBook email address",
-        html: `
-          <!DOCTYPE html>
-          <html>
-            <body style="font-family: system-ui, sans-serif; line-height: 1.6; color: #1d211e;">
-              <h2 style="color: #203b33;">Verify your email address</h2>
-              <p>Thank you for creating a SalonBook account. Please verify your email address to access your bookings and appointment management.</p>
-              <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="max-width: 600px; margin: 24px 0;">
-                <tr>
-                  <td align="center">
-                    <a href="${url}" style="display: inline-block; padding: 12px 24px; background: #203b33; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 600;">Verify Email Address</a>
-                  </td>
-                </tr>
-              </table>
-              <p style="font-size: 12px; color: #5b625e;">If you didn't create this account, you can safely ignore this email.</p>
-            </body>
-          </html>
-        `,
-      });
-      if (result.error) {
-        throw new Error(`Resend email failed: ${result.error.message}`);
-      }
+        if (result.error) {
+          throw new Error(`Resend email failed: ${result.error.message}`);
+        }
+      },
     },
-  },
-  plugins: [
-    admin({
-      defaultRole: "customer",
-      adminRoles: ["admin"],
-      ac: roleAccessControl,
-      roles,
-    }),
-  ],
-  databaseHooks: {
-    session: {
-      create: {
-        before: async (session, endpointContext) => {
-          const internalAdapter = endpointContext?.context.internalAdapter;
-          if (!internalAdapter) {
-            throw new Error("Unable to enforce SalonBook roles without an auth context.");
-          }
+    plugins: [
+      admin({
+        defaultRole: "customer",
+        adminRoles: ["admin"],
+        ac: roleAccessControl,
+        roles,
+      }),
+    ],
+    databaseHooks: {
+      session: {
+        create: {
+          before: async (session, endpointContext) => {
+            const internalAdapter = endpointContext?.context.internalAdapter;
+            if (!internalAdapter) {
+              throw new Error("Unable to enforce SalonBook roles without an auth context.");
+            }
 
-          const user = await internalAdapter.findUserById(session.userId);
-          if (!user) {
-            throw new Error("Unable to apply SalonBook roles to a missing user.");
-          }
+            const user = await internalAdapter.findUserById(session.userId);
+            if (!user) {
+              throw new Error("Unable to apply SalonBook roles to a missing user.");
+            }
 
-          const role =
-            shouldBeInitialAdmin(user.email, user.emailVerified)
-              ? "admin"
-              : "customer";
-          const currentRole =
-            "role" in user && typeof user.role === "string"
-              ? user.role
-              : undefined;
+            const role =
+              shouldBeInitialAdmin(user.email, user.emailVerified)
+                ? "admin"
+                : "customer";
+            const currentRole =
+              "role" in user && typeof user.role === "string"
+                ? user.role
+                : undefined;
 
-          if (currentRole !== role) {
-            await internalAdapter.updateUser(user.id, { role });
-          }
+            if (currentRole !== role) {
+              await internalAdapter.updateUser(user.id, { role });
+            }
+          },
         },
       },
     },
-  },
-  socialProviders: {
-    google: {
-      clientId: googleClientId,
-      clientSecret: googleClientSecret,
+    socialProviders: {
+      google: {
+        clientId: googleClientId!,
+        clientSecret: googleClientSecret!,
+      },
     },
-  },
-});
+  });
+
+  return { auth, mongoClient };
+}

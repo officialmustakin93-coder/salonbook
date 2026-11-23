@@ -1,7 +1,7 @@
 import { APIError } from "better-auth/api";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
-import { auth } from "@/lib/auth";
+import { createAuth } from "@/lib/auth";
 
 function hasTrustedOrigin(request: NextRequest): boolean {
   const origin = request.headers.get("origin");
@@ -55,6 +55,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ code: "INVALID_BODY" }, { status: 400 });
   }
 
+  const { auth, mongoClient } = await createAuth();
   try {
     const result = await auth.api.setPassword({
       body: { newPassword },
@@ -71,5 +72,7 @@ export async function POST(request: NextRequest) {
     }
 
     throw error;
+  } finally {
+    await mongoClient.close();
   }
 }
