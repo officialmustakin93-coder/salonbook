@@ -65,17 +65,25 @@ if (emailProvider !== "resend" && emailProvider !== "gmail") {
 }
 
 const roleAccessControl = createAccessControl({
-  user: ["set-role"],
+  user: ["set-role", "set-password"],
 } as const);
 const roles = {
-  admin: roleAccessControl.newRole({ user: [] }),
+  admin: roleAccessControl.newRole({ user: ["set-password"] }),
   customer: roleAccessControl.newRole({ user: [] }),
 };
 
-export async function createAuth() {
-  const mongoClient = new MongoClient(mongoUri!);
-  await mongoClient.connect();
+let clientPromise: Promise<MongoClient> | null = null;
 
+function getMongoClient(): Promise<MongoClient> {
+  if (!clientPromise) {
+    const client = new MongoClient(mongoUri!);
+    clientPromise = client.connect().then(() => client);
+  }
+  return clientPromise;
+}
+
+export async function createAuth() {
+  const mongoClient = await getMongoClient();
   const auth = betterAuth({
     database: mongodbAdapter(mongoClient.db()),
     secret,
@@ -192,6 +200,9 @@ export async function createAuth() {
       google: {
         clientId: googleClientId!,
         clientSecret: googleClientSecret!,
+        mapProfileToUser: (profile) => ({
+          email: profile.email?.toLowerCase(),
+        }),
       },
     },
   });

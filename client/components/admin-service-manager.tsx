@@ -85,8 +85,8 @@ async function fetchAdmin<T>(
     headers: {
       Accept: "application/json",
       ...(body ? { "Content-Type": "application/json" } : {}),
-      ...(body ? { body: JSON.stringify(body) } : {}),
     },
+    ...(body ? { body: JSON.stringify(body) } : {}),
     credentials: "same-origin",
     cache: "no-store",
   });

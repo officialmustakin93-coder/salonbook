@@ -3,7 +3,7 @@ import { createAuth } from "@/lib/auth";
 import { isSalonBookAdmin } from "@/lib/auth-policy";
 
 export async function requireAdminSession(headers: Headers) {
-  const { auth, mongoClient } = await createAuth();
+  const { auth } = await createAuth();
   try {
     const session = await auth.api.getSession({ headers });
 
@@ -17,12 +17,12 @@ export async function requireAdminSession(headers: Headers) {
 
     return { authorized: true as const, status: 200 as const, session };
   } finally {
-    await mongoClient.close();
+    // Keep shared MongoDB client open.
   }
 }
 
 export async function requireVerifiedUserSession(headers: Headers) {
-  const { auth, mongoClient } = await createAuth();
+  const { auth } = await createAuth();
   try {
     const session = await auth.api.getSession({ headers });
 
@@ -36,6 +36,6 @@ export async function requireVerifiedUserSession(headers: Headers) {
 
     return { authorized: true as const, status: 200 as const, session };
   } finally {
-    await mongoClient.close();
+    // Keep shared MongoDB client open.
   }
 }

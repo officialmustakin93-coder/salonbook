@@ -52,18 +52,20 @@ export async function listAdminServices(
     .lean();
 
   response.json({
-    data: services.map((service) => ({
-      id: service._id.toString(),
-      category: service.category,
-      name: service.name,
-      slug: service.slug,
-      description: service.description,
-      price: service.price,
-      durationMinutes: service.durationMinutes,
-      imageUrl: service.imageUrl,
-      isActive: service.isActive,
-      createdAt: service.createdAt,
-    })),
+    data: {
+      services: services.map((service) => ({
+        id: service._id.toString(),
+        category: service.category,
+        name: service.name,
+        slug: service.slug,
+        description: service.description,
+        price: service.price,
+        durationMinutes: service.durationMinutes ?? null,
+        imageUrl: service.imageUrl,
+        isActive: service.isActive,
+        createdAt: service.createdAt ? new Date(service.createdAt).toISOString() : null,
+      })),
+    },
   });
 }
 
@@ -97,7 +99,7 @@ export async function createAdminService(
       slug: service.slug,
       description: service.description,
       price: service.price,
-      durationMinutes: service.durationMinutes,
+      durationMinutes: service.durationMinutes ?? null,
       imageUrl: service.imageUrl,
       isActive: service.isActive,
     },
@@ -157,7 +159,7 @@ export async function updateAdminService(
       slug: updated.slug,
       description: updated.description,
       price: updated.price,
-      durationMinutes: updated.durationMinutes,
+      durationMinutes: updated.durationMinutes ?? null,
       imageUrl: updated.imageUrl,
       isActive: updated.isActive,
     },

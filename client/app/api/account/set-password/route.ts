@@ -55,7 +55,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ code: "INVALID_BODY" }, { status: 400 });
   }
 
-  const { auth, mongoClient } = await createAuth();
+  const { auth } = await createAuth();
   try {
     const result = await auth.api.setPassword({
       body: { newPassword },
@@ -73,6 +73,6 @@ export async function POST(request: NextRequest) {
 
     throw error;
   } finally {
-    await mongoClient.close();
+    // Keep shared MongoDB client open.
   }
 }

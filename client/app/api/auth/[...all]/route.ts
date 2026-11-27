@@ -5,12 +5,12 @@ async function handleRequest(
   method: "GET" | "POST" | "PATCH" | "PUT" | "DELETE",
   request: Request,
 ): Promise<Response> {
-  const { auth, mongoClient } = await createAuth();
+  const { auth } = await createAuth();
   try {
     const handlers = toNextJsHandler(auth);
     return await handlers[method](request);
   } finally {
-    await mongoClient.close();
+    // Keep the shared MongoDB client open for reuse.
   }
 }
 

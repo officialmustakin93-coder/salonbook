@@ -115,7 +115,7 @@ export default function AdminSidebar() {
         <nav className={styles.sidebarNav} aria-label="Admin navigation">
           {adminNavItems.map((item) => (
             <Link
-              key={item.href}
+              key={`${item.href}-${item.label}`}
               href={item.href}
               className={`${styles.navLink} ${
                 isActive(item.href) ? styles.navLinkActive : ""
